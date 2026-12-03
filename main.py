@@ -1,5 +1,8 @@
 # Application de gestion des tâches (console) - Partie 1
 
+from DS2.main import modifier_tache
+
+
 taches = []
 
 
@@ -62,6 +65,8 @@ while choix != "0":
         rechercher_tache()
     elif choix == "4":
         supprimer_tache()
+    elif choix == "5":
+        modifier_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
