@@ -10,6 +10,7 @@ def afficher_menu():
     print("3. Rechercherune tâche")
     print("4. Supprimer une tâche")
     print("5. Modifier une tâche")
+    print("6. Marquer comme terminée")
     print("0. Quitter")
 
 def etat(tache):
@@ -74,6 +75,20 @@ def modifier_tache():
         taches[i]["titre"] = nouveau
         print("Tâche modifiée avec succès.")
 
+    def terminer_tache():
+    if len(taches) == 0:
+        print("Aucune tâche à terminer.")
+        return
+    afficher_taches()
+    i = demander_numero()
+    if i is None:
+        return
+    if taches[i]["terminee"]:
+        print("Cette tâche est déjà terminée.")
+    else:
+        taches[i]["terminee"] = True
+        print("Tâche marquée comme terminée.")
+
 choix = ""
 while choix != "0":
     afficher_menu()
@@ -88,7 +103,11 @@ while choix != "0":
         supprimer_tache()
     elif choix == "5":
         modifier_tache()
+    elif choix == "6":
+        terminer_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
         print("Option invalide, veuillez réessayer.")
+
+    
