@@ -6,12 +6,23 @@ taches = []
 def afficher_menu():
     print("\n=== GESTION DES TÂCHES ===")
     print("1. Ajouter une tâche")
-    print("2. Afficher")
-    print("3. Rechercher")
-    print("4. Supprimer")
+    print("2. Afficher une tâche")
+    print("3. Rechercherune tâche")
+    print("4. Supprimer une tâche")
+    print("5. Modifier une tâche")
     print("0. Quitter")
 
+def etat(tache):
+    return "Terminée" if tache["terminee"] else "À faire"
 
+
+def demander_numero():
+    """Retourne l'indice de la tâche choisie, ou None si le numéro est invalide."""
+    saisie = input("Numéro de la tâche : ").strip()
+    if saisie.isdigit() and 1 <= int(saisie) <= len(taches):
+        return int(saisie) - 1
+    print("Erreur : numéro de tâche inexistant.")
+    return None
 def ajouter_tache():
     titre = input("Titre de la tâche : ").strip()
     if titre == "":
@@ -48,7 +59,20 @@ def supprimer_tache():
         print(f"Tâche supprimée : {supprimee}")
     else:
         print("Erreur : numéro invalide.")
-
+def modifier_tache():
+    if len(taches) == 0:
+        print("Aucune tâche à modifier.")
+        return
+    afficher_taches()
+    i = demander_numero()
+    if i is None:
+        return
+    nouveau = input("Nouveau titre : ").strip()
+    if nouveau == "":
+        print("Erreur : le titre ne peut pas être vide.")
+    else:
+        taches[i]["titre"] = nouveau
+        print("Tâche modifiée avec succès.")
 
 choix = ""
 while choix != "0":
@@ -62,6 +86,8 @@ while choix != "0":
         rechercher_tache()
     elif choix == "4":
         supprimer_tache()
+    elif choix == "5":
+        modifier_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
